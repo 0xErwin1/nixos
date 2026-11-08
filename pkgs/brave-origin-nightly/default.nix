@@ -20,24 +20,23 @@ let
     ;
 
   pname = "brave-origin-nightly";
-  version = "1.101.7";
+  version = "1.101.32";
 
   commandLineArgs = "--ozone-platform=wayland --disable-features=OutdatedBuildDetector,Vulkan";
 
   sources = {
     x86_64-linux = {
       target = "amd64";
-      hash = "sha256-cucKYTvSdlKKVZ6PZ6WP50bUOR+/i6PUEH6RlmUyh5Q=";
+      hash = "sha256-E88tJeOZXJaiPPBIyuWn175lZuAmI7Z+QIokuW4TbMA=";
     };
 
-    # Nightly does not publish a linux arm64 .deb for every release: 1.101.7
-    # ships only amd64 (and darwin), so the arm entry keeps its own version
-    # instead of pointing at an artifact that does not exist. Bump it to the
-    # top-level version as soon as that release has an arm64 build.
+    # Nightly does not publish a linux arm64 .deb for every release: when a
+    # release ships only amd64 (and darwin), the arm entry keeps its own
+    # version instead of pointing at an artifact that does not exist. Bump it
+    # to the top-level version as soon as that release has an arm64 build.
     aarch64-linux = {
       target = "arm64";
-      version = "1.101.3";
-      hash = "sha256-lhNzXZNe7ObH3G4Koi0QICTqxnjxAgAC7TxZbZ//gfA=";
+      hash = "sha256-TA60d57TObXHhnAgubKdsuNtfqhJgCjzuu0sT3yV2Pc=";
     };
   };
 
