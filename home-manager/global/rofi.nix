@@ -2,9 +2,9 @@
 {
   programs.rofi = {
     enable = true;
-    font = "FiraCode Nerd Font 14";
     theme = "${inputs.rofiAyuDarkTheme}/ayu-dark/rofi.rasi";
-    extraConfig = {
+    settings = {
+      font = "FiraCode Nerd Font 14";
       modi = "window,run,ssh,combi,drun";
       fixed-num-lines = true;
       show-icons = true;

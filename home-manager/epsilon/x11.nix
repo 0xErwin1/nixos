@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   home.pointerCursor = {
+    enable = true;
     x11.enable = true;
     name = "Bibata-Modern-Classic";
     size = 16;

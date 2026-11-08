@@ -31,6 +31,8 @@ in
       enableZshIntegration = true;
       defaultOptions = fzfDefaultOptions;
       defaultCommand = fzfDefaultCommand;
+      # Atuin owns Ctrl-R; keep fzf off that binding.
+      historyWidget.command = "";
     };
     readline = {
       enable = true;
