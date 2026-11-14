@@ -2,6 +2,16 @@
 {
   nixpkgs.config.allowUnfree = true;
 
+  # cache.nixos.org does not carry CUDA builds. The CUDA maintainers' cache does,
+  # so the CUDA Blender in home-manager/epsilon/packages.nix downloads instead of
+  # compiling for hours. Only root is a trusted user, so this has to live here.
+  nix.settings = {
+    extra-substituters = [ "https://cache.nixos-cuda.org" ];
+    extra-trusted-public-keys = [
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+    ];
+  };
+
   imports = [
     ./hardware-configuration.nix
     ./kernel.nix
