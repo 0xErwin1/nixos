@@ -26,6 +26,47 @@ let
   # the feature out of the build entirely.
   voxtype-gpu = pkgs.voxtype.override { vulkanSupport = true; };
 
+  # The feedback beep plays through a cpal output stream. When that ALSA stream
+  # breaks (EPIPE, typically after an audio device or profile switch) the daemon
+  # does not exit and never reopens it: it logs "an error occurred on output
+  # stream" hundreds of times per second until restarted, which pins journald
+  # and slows the whole machine. Restart=on-failure cannot catch it because the
+  # process stays alive, so this watcher follows the daemon's journal and
+  # restarts it once the error rate shows the stream is stuck. Isolated
+  # underruns stay far below the threshold; a cooldown prevents a restart loop
+  # if the stream breaks again right away.
+  outputStreamWatchdog = pkgs.writeShellApplication {
+    name = "voxtype-output-stream-watchdog";
+    runtimeInputs = [ pkgs.systemd ];
+    text = ''
+      threshold=50
+      window_secs=10
+      cooldown_secs=60
+      window_start=0
+      count=0
+      cooldown_until=0
+
+      journalctl --user --follow --lines=0 --unit=voxtype.service --output=cat |
+        while IFS= read -r line; do
+          [[ $line == *"an error occurred on output stream"* ]] || continue
+          now=$EPOCHSECONDS
+          ((now >= cooldown_until)) || continue
+          if ((now - window_start > window_secs)); then
+            window_start=$now
+            count=0
+          fi
+          count=$((count + 1))
+          if ((count >= threshold)); then
+            echo "voxtype output stream stuck ($count errors in ''${window_secs}s); restarting voxtype.service"
+            systemctl --user restart voxtype.service
+            cooldown_until=$((now + cooldown_secs))
+            window_start=0
+            count=0
+          fi
+        done
+    '';
+  };
+
   whisperModel = pkgs.fetchurl {
     url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin";
     hash = "sha256-G+OpsgY4Z7k35k4ux0gzZKeZF+FX+pjF2UtcH//qmHs=";
@@ -171,6 +212,27 @@ in
         # Default weight is 100; this is a proportional share, not a guarantee —
         # a build that saturates every core can still slow VAD, just far less.
         CPUWeight = 300;
+
+        # Bound the journal cost of an error loop (see outputStreamWatchdog) so
+        # journald cannot be saturated before the watchdog restarts the daemon.
+        LogRateLimitIntervalSec = "30s";
+        LogRateLimitBurst = 500;
+      };
+
+      Install.WantedBy = [ "graphical-session.target" ];
+    };
+
+    systemd.user.services.voxtype-output-stream-watchdog = {
+      Unit = {
+        Description = "Restart voxtype when its audio output stream is stuck";
+        After = [ "voxtype.service" ];
+        PartOf = [ "graphical-session.target" ];
+      };
+
+      Service = {
+        ExecStart = lib.getExe outputStreamWatchdog;
+        Restart = "always";
+        RestartSec = 5;
       };
 
       Install.WantedBy = [ "graphical-session.target" ];
