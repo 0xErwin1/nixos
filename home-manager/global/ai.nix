@@ -106,19 +106,12 @@ let
     context7 = remote "https://mcp.context7.com/mcp" {
       CONTEXT7_API_KEY = "@CONTEXT7_API_KEY@";
     };
-    penpot = remote "https://penpot.iperez.dev/mcp/stream?userToken=@PENPOT_API_KEY@" { };
     aws = (local "uvx" [ "awslabs.aws-documentation-mcp-server@latest" ]) // {
       env = {
         AWS_DOCUMENTATION_PARTITION = "aws";
         FASTMCP_LOG_LEVEL = "ERROR";
       };
     };
-    maestro = local "maestro" [ "mcp" ];
-    "open-pencil" = local (lib.getExe pkgs.open-pencil-mcp) [ ];
-    obsidian = local "pnpx" [
-      "@mauricio.wolff/mcp-obsidian@latest"
-      "${config.home.homeDirectory}/Atlas"
-    ];
     "dbflux-ui" = local "/home/iperez/dev/personal/Rust/dbflux-worktree/main/target/debug/gpui-mcp" [
       "--app-id"
       "dbflux"
@@ -366,11 +359,13 @@ in
             terra = providers.onCodex "gpt-5.6-terra";
             astra = providers.onCodex "gpt-6-astra";
             glm53Flash = providers.onNan "glm5.3-flash";
+            glm53 = providers.onNan "glm5.3";
             deepseekV4Flash = providers.onNan "deepseek-v4-flash";
             qwen38Flash = providers.onNan "qwen3.8-flash";
+            fable = providers.onClaude "claude-fable-5-2";
             opus = providers.onClaude "claude-opus-5-5";
             sonnet = providers.onClaude "claude-sonnet-5-5";
-            kimi31pro = providers.onMoonshotai "kimi-k3.1-pro";
+            kimi31pro = providers.onNan "kimi-k3.1-pro";
           in
           {
             kimi = {
@@ -412,13 +407,13 @@ in
             nan = {
               orchestrator = models.effort.high deepseekV4Flash;
               phases = {
-                jd-judge-a = models.effort.high glm53Flash;
+                jd-judge-a = models.effort.max glm53;
                 jd-judge-b = models.effort.high deepseekV4Flash;
-                jd-fix-agent = models.effort.high glm53Flash;
-                review-risk = models.effort.high glm53Flash;
-                gentle-ai-worker = models.effort.high glm53Flash;
+                jd-fix-agent = models.effort.max glm53;
+                gentle-ai-worker = models.effort.max glm53;
                 gentle-ai-explore = models.effort.high deepseekV4Flash;
                 gentle-ai-verify = models.effort.high deepseekV4Flash;
+                review-risk = models.effort.max glm53;
                 review-refuter = models.effort.high deepseekV4Flash;
                 review-readability = models.effort.high deepseekV4Flash;
                 review-reliability = models.effort.high deepseekV4Flash;
