@@ -8,8 +8,15 @@ let
     "iperez@zeta"
     "iperez@pi"
   ];
-  activationFor = profile:
-    flake.homeConfigurations.${profile}.config.home.activation.gentlePiRuntimeRepair;
+  configFor = profile: flake.homeConfigurations.${profile}.config;
+  launcherEnabled = profile: (configFor profile).programs.gentle-ai.providers.pi.launcher.enable;
+  hasActivation = profile: (configFor profile).home.activation ? gentlePiRuntimeRepair;
+  activationFor = profile: (configFor profile).home.activation.gentlePiRuntimeRepair;
+  # The launcher installs gentle-pi from the store, so neither repaired path
+  # exists and the activation must be absent. Without the launcher it must be
+  # present, and the remaining assertions pin its exact shape.
+  activationMatchesLauncher = profile: hasActivation profile == !(launcherEnabled profile);
+  repairedProfiles = builtins.filter hasActivation profiles;
   hasDagAndRunWrapper = profile:
     let
       entry = activationFor profile;
@@ -32,11 +39,13 @@ let
     in
     pkgs.lib.hasInfix "--package-dir ${packageDir}" (activationFor profile).data;
 in
-assert builtins.all hasDagAndRunWrapper profiles;
-assert builtins.all hasCorrectPrefix profiles
-  || throw "gentle-pi runtime repair activation wrongprefix: expected \${homeDirectory}/.pi/agent/npm for delta, epsilon, zeta, and pi";
-assert builtins.all hasCorrectPackageDir profiles
-  || throw "gentle-pi runtime repair activation wrong package dir: expected \${homeDirectory}/.pi/agent/git/github.com/Gentleman-Programming/gentle-shell for delta, epsilon, zeta, and pi";
+assert builtins.all activationMatchesLauncher profiles
+  || throw "gentle-pi runtime repair activation must exist exactly when the Pi launcher is disabled";
+assert builtins.all hasDagAndRunWrapper repairedProfiles;
+assert builtins.all hasCorrectPrefix repairedProfiles
+  || throw "gentle-pi runtime repair activation wrong prefix: expected \${homeDirectory}/.pi/agent/npm for every profile without the Pi launcher";
+assert builtins.all hasCorrectPackageDir repairedProfiles
+  || throw "gentle-pi runtime repair activation wrong package dir: expected \${homeDirectory}/.pi/agent/git/github.com/Gentleman-Programming/gentle-shell for every profile without the Pi launcher";
 {
   runtimeTest = ''
     ${pkgs.bash}/bin/bash ${./gentle-pi-runtime-repair.sh} ${repair}/bin/gentle-pi-runtime-repair
