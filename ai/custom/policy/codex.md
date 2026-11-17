@@ -283,6 +283,18 @@ When the user asks “why” something is happening:
 - Call out edge cases, invariants, and potential regressions explicitly.
 - Never claim something is tested unless tests were run and shown.
 
+## 7.1) Turn corrections into checks
+
+When the user corrects a mistake that could recur, or you notice an agent repeating one:
+
+- Prefer a deterministic guard in the target repository over a new prose rule: a lint rule, type constraint, test, dependency or import boundary, or a narrower API that makes the wrong form impossible. Add prose (AGENTS.md, skills, rules) only for decisions that need judgment no check can encode.
+- When a construct needs nuance to use well and keeps being misused, propose banning it outside one sanctioned wrapper instead of documenting how to use it carefully.
+- Write the guard's error message so it names the root cause and the correct fix; the next agent must be steered to repair the cause, not to work around the check.
+- Observe the guard fail on the current violation first, then fix the existing occurrences in scope, or report how many remain.
+- Never write a comment, doc note, or rule that excuses a quick fix patching over the real cause. Fix the cause, or report the patch to the user as debt.
+- Scope a correction to what was corrected. Do not inflate a one-off correction into an absolute rule.
+- Keep the guard proportionate, and follow normal authorization: if the user only asked a question, propose the guard and wait.
+
 ## 8) Dependencies & architecture
 
 - Do not introduce new dependencies without a strong reason.
