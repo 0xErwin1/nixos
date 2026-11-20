@@ -660,7 +660,7 @@ function PowerRow() {
     <box cssClasses={["cc-power"]} spacing={8} halign={Gtk.Align.CENTER}>
       <PowerButton glyph={LOCK_GLYPH} tooltip="Lock" command={["hyprlock"]} />
       <PowerButton glyph={SUSPEND_GLYPH} tooltip="Suspend" command={["systemctl", "suspend"]} />
-      <PowerButton glyph={LOGOUT_GLYPH} tooltip="Logout" command={["hyprctl", "dispatch", "exit"]} />
+      <PowerButton glyph={LOGOUT_GLYPH} tooltip="Logout" command={["hyprctl", "dispatch", "hl.dsp.exit()"]} />
       <PowerButton glyph={RESTART_GLYPH} tooltip="Restart" command={["systemctl", "reboot"]} danger />
       <PowerButton glyph={SHUTDOWN_GLYPH} tooltip="Shutdown" command={["systemctl", "poweroff"]} danger />
     </box>

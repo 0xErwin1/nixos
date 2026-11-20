@@ -2,7 +2,7 @@
 #
 # Every theme gets its assets under `~/.config/wl-theme/themes/<id>/`; the
 # active one is the symlink `<stateHome>/wl-theme/current` managed by
-# `wl-theme set <id>`. Hyprland and hyprlock `source` their theme file through
+# `wl-theme set <id>`. Hyprland loads and hyprlock `source`s its theme file through
 # that link and wofi's style.css points at it, so the choice survives Home
 # Manager switches, `hyprctl reload` and reboots without any rebuild. The bar
 # bundles the CSS of every theme, applies the active one itself and watches the
@@ -31,11 +31,15 @@ let
   stateDir = "${config.xdg.stateHome}/wl-theme";
   themesDir = "${config.xdg.configHome}/wl-theme/themes";
 
-  hyprlandConf = p: ''
-    general {
-        col.active_border = rgb(${hex p.yellow})
-        col.inactive_border = rgb(${hex p.line})
-    }
+  hyprlandLua = p: ''
+    hl.config({
+        general = {
+            col = {
+                active_border = "rgb(${hex p.yellow})",
+                inactive_border = "rgb(${hex p.line})",
+            },
+        },
+    })
   '';
 
   # hyprlang variables consumed by hyprlock.nix; rgba(RRGGBBAA) form. The
@@ -250,7 +254,7 @@ let
   themeFiles =
     id: p:
     {
-      "wl-theme/themes/${id}/hyprland.conf".text = hyprlandConf p;
+      "wl-theme/themes/${id}/hyprland.lua".text = hyprlandLua p;
       "wl-theme/themes/${id}/hyprlock.conf".text = hyprlockConf p;
       "wl-theme/themes/${id}/wofi.css".text = wofiCss p;
       "wl-theme/themes/${id}/kitty.conf".text = kittyConf p;
@@ -279,7 +283,7 @@ in
     xdg.configFile = lib.mkMerge (lib.mapAttrsToList themeFiles palettes.themes);
 
     # Runs before linkGeneration: Hyprland watches its config and reloads as soon
-    # as the new hyprland.conf is linked, so the `source`d link has to exist by
+    # as the new hyprland.lua is linked, so the loaded theme link has to exist by
     # then. On a first activation it dangles until linkGeneration creates the
     # theme directory. `-e` follows the link: a missing or dangling choice falls
     # back to the default, a valid one is left alone.

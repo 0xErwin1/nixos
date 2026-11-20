@@ -94,7 +94,7 @@ pkgs.writeShellApplication {
 
         # Reload-free border update; the sourced file covers later reloads.
         if command -v hyprctl >/dev/null && hyprctl version >/dev/null 2>&1; then
-          hyprctl --batch "keyword general:col.active_border rgb($active); keyword general:col.inactive_border rgb($inactive)" >/dev/null ||
+          hyprctl eval "hl.config({ general = { col = { active_border = 'rgb($active)', inactive_border = 'rgb($inactive)' } } })" >/dev/null ||
             echo "wl-theme: could not update the Hyprland border colors" >&2
         fi
 
