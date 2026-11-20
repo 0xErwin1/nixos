@@ -354,18 +354,23 @@ in
               claude = "claude-bridge";
               moonshotai = "moonshotai";
             };
+            # Codex
             sol = providers.onCodex "gpt-6.1-sol";
             luna = providers.onCodex "gpt-6-luna";
             terra = providers.onCodex "gpt-5.6-terra";
-            astra = providers.onCodex "gpt-6-astra";
+            astra = providers.onCodex "gpt-6.2-astra";
+
+            # Nan
             glm53Flash = providers.onNan "glm5.3-flash";
             glm53 = providers.onNan "glm5.3";
             deepseekV4Flash = providers.onNan "deepseek-v4-flash";
             qwen38Flash = providers.onNan "qwen3.8-flash";
+            kimi31pro = providers.onNan "kimi-k3.1-pro";
+            
+            # Claude
             fable = providers.onClaude "claude-fable-5-2";
             opus = providers.onClaude "claude-opus-5-5";
             sonnet = providers.onClaude "claude-sonnet-5-5";
-            kimi31pro = providers.onNan "kimi-k3.1-pro";
           in
           {
             kimi = {
@@ -388,6 +393,24 @@ in
 
             codex = {
               orchestrator = models.effort.medium sol;
+              phases = {
+                jd-judge-a = models.effort.medium sol;
+                jd-judge-b = models.effort.medium sol;
+                jd-fix-agent = models.effort.low sol;
+                gentle-ai-explore = models.effort.medium luna;
+                gentle-ai-verify = models.effort.medium sol;
+                gentle-ai-worker = models.effort.low sol;
+                review-readability = models.effort.medium sol;
+                review-refuter = models.effort.medium sol;
+                review-reliability = models.effort.medium sol;
+                review-resilience = models.effort.medium sol;
+                review-risk = models.effort.medium sol;
+                review-validator = models.effort.medium sol;
+              };
+            };
+
+            codexAstra = {
+              orchestrator = models.effort.medium astra;
               phases = {
                 jd-judge-a = models.effort.medium sol;
                 jd-judge-b = models.effort.medium sol;
@@ -460,6 +483,24 @@ in
 
             claude = {
               orchestrator = models.effort.medium opus;
+              phases = {
+                gentle-ai-explore = models.effort.low sonnet;
+                gentle-ai-worker = models.effort.medium sonnet;
+                gentle-ai-verify = models.effort.medium opus;
+                jd-judge-a = models.effort.medium opus;
+                jd-judge-b = models.effort.medium opus;
+                jd-fix-agent = models.effort.low sonnet;
+                review-readability = models.effort.medium opus;
+                review-refuter = models.effort.medium opus;
+                review-reliability = models.effort.medium opus;
+                review-resilience = models.effort.medium opus;
+                review-risk = models.effort.medium opus;
+                review-validator = models.effort.medium opus;
+              };
+            };
+
+            fable = {
+              orchestrator = models.effort.medium fable;
               phases = {
                 gentle-ai-explore = models.effort.low sonnet;
                 gentle-ai-worker = models.effort.medium sonnet;
