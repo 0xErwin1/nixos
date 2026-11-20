@@ -1,6 +1,12 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  outputs,
+  ...
+}:
 {
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.overlays = [ outputs.overlays.aquamarine ];
 
   # cache.nixos.org does not carry CUDA builds. The CUDA maintainers' cache does,
   # so the CUDA Blender in home-manager/epsilon/packages.nix downloads instead of

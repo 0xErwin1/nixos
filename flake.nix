@@ -98,9 +98,25 @@
       inherit (self) outputs;
 
       overlays = {
+        # aquamarine 0.16.0 sends an all-zero HDR_OUTPUT_METADATA blob to SDR
+        # outputs. nvidia-drm rejects it with EINVAL and the commit is retried
+        # forever, which corrupts and slows the NVIDIA-driven DP-1 on epsilon.
+        # Fixed upstream in hyprwm/aquamarine#477; drop once a release ships it.
+        aquamarine = final: prev: {
+          aquamarine = prev.aquamarine.overrideAttrs (old: {
+            patches = (old.patches or [ ]) ++ [
+              (final.fetchpatch {
+                url = "https://github.com/hyprwm/aquamarine/commit/bae210a542b0be09ec343272f0807434e053d180.patch";
+                hash = "sha256-ydROmqR17L7w+Y8vtuARid5coJPASYTT7hQ/eUjZ88o=";
+              })
+            ];
+          });
+        };
+
         default =
           final: prev:
           (inputs.dbflux.overlays.default final prev)
+          // (overlays.aquamarine final prev)
           // {
             dbflux-nightly = inputs.dbflux.packages.${final.stdenv.hostPlatform.system}.dbflux-nightly;
             reqflux-nightly = inputs.reqflux.packages.${final.stdenv.hostPlatform.system}.reqflux-nightly;

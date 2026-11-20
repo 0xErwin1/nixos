@@ -1,5 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, outputs, ... }:
 {
+  nixpkgs.overlays = [ outputs.overlays.aquamarine ];
+
   imports = [
     ./hardware-configuration.nix
     ../globals/mesh

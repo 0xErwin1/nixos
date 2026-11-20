@@ -109,6 +109,15 @@ hl.config({
         no_hardware_cursors = true,
     },
 
+    -- Fullscreen video makes Hyprland push the window's content type and an
+    -- auto-HDR switch to the connector. Both force a modeset: eDP-1 blanks and
+    -- the NVIDIA-driven DP-1 loops on EINVAL with artifacts. Neither monitor
+    -- benefits from them.
+    render = {
+        send_content_type = false,
+        cm_auto_hdr = 0,
+    },
+
     input = {
         kb_layout = "us",
         kb_variant = "",
