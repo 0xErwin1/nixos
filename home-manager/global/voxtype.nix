@@ -225,7 +225,13 @@ in
     systemd.user.services.voxtype-output-stream-watchdog = {
       Unit = {
         Description = "Restart voxtype when its audio output stream is stuck";
-        After = [ "voxtype.service" ];
+        # Without an explicit ordering against the target, systemd orders
+        # graphical-session.target after this unit (WantedBy), which closes a
+        # cycle through voxtype.service and makes stopping the session target fail.
+        After = [
+          "graphical-session.target"
+          "voxtype.service"
+        ];
         PartOf = [ "graphical-session.target" ];
       };
 
