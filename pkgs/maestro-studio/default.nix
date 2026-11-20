@@ -6,11 +6,11 @@
 
 let
   pname = "maestro-studio";
-  version = "unstable-2026-07-04";
+  version = "unstable-2026-11-18";
 
   src = fetchurl {
     url = "https://studio.maestro.dev/MaestroStudio.AppImage";
-    hash = "sha256-/peSlEt6+OoESVReTL+refh1hyagfkLhzbA0hMZwrPg=";
+    hash = "sha256-GAI9tj79mKGTnI7p9ImY/2bOcx1KuFsoIACq2AZx/qk=";
   };
 in
 appimageTools.wrapType2 {

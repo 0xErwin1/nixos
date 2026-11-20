@@ -4,16 +4,16 @@ let
   inherit (pkgs) lib stdenv fetchurl glibc;
 
   pname = "pi-coding-agent-latest";
-  version = "1.3.0";
+  version = "1.5.2";
 
   sources = {
     x86_64-linux = {
       platform = "linux-x64";
-      hash = "sha256-JPW+Motm1No2h2KWmJUBl09Dq4Q0+7V8NcUjo+pQXe0=";
+      hash = "sha256-gRxvLJ56ruJStUBCUuVW+3E6ognB9/kkImqnfU73DLU=";
     };
     aarch64-linux = {
       platform = "linux-arm64";
-      hash = "sha256-f9LqFPyjkOv59HQ4uq7wfEs9E9t8yORZgxEYORt+pls=";
+      hash = "sha256-QoBc1WFZUvy7/JxWsE+P64Q5UTSVLhaabNyNdnaXVmY=";
     };
   };
 

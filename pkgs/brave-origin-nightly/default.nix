@@ -20,14 +20,14 @@ let
     ;
 
   pname = "brave-origin-nightly";
-  version = "1.101.32";
+  version = "1.102.20";
 
   commandLineArgs = "--ozone-platform=wayland --disable-features=OutdatedBuildDetector,Vulkan";
 
   sources = {
     x86_64-linux = {
       target = "amd64";
-      hash = "sha256-E88tJeOZXJaiPPBIyuWn175lZuAmI7Z+QIokuW4TbMA=";
+      hash = "sha256-KPw7MbM/q1jbSkVybPDsWxLgNKPOknxmFQdPT/S5sh4=";
     };
 
     # Nightly does not publish a linux arm64 .deb for every release: when a
@@ -36,7 +36,8 @@ let
     # to the top-level version as soon as that release has an arm64 build.
     aarch64-linux = {
       target = "arm64";
-      hash = "sha256-TA60d57TObXHhnAgubKdsuNtfqhJgCjzuu0sT3yV2Pc=";
+      version = "1.102.18";
+      hash = "sha256-EttM44v+D0vmNPclIUyFOXNptHVGrq5ZB5FSyzjDWgE=";
     };
   };
 

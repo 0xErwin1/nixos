@@ -10,14 +10,14 @@ let
     ;
 
   pname = "ccstatusline";
-  version = "2.2.19";
+  version = "2.2.34";
 in
 stdenvNoCC.mkDerivation {
   inherit pname version;
 
   src = fetchurl {
     url = "https://registry.npmjs.org/ccstatusline/-/ccstatusline-${version}.tgz";
-    hash = "sha256-ZECyfJStzolhs1EQrrbq6svXCtvcpj6YJRPjFIazLSw=";
+    hash = "sha256-QFLRn4cDd34K01TxejG6dGa4j8ub8smSllqn401f34E=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
@@ -25,7 +25,9 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
 
-    install -Dm644 dist/ccstatusline.js "$out/lib/ccstatusline/ccstatusline.js"
+    # Since 2.2.2x the entry point imports hashed chunk files beside it.
+    mkdir -p "$out/lib/ccstatusline"
+    cp -r dist/. "$out/lib/ccstatusline/"
 
     makeWrapper "${nodejs}/bin/node" "$out/bin/ccstatusline" \
       --add-flags "$out/lib/ccstatusline/ccstatusline.js"

@@ -6,11 +6,11 @@
 
 let
   pname = "orca";
-  version = "1.4.162";
+  version = "1.4.263";
 
   src = fetchurl {
     url = "https://github.com/stablyai/orca/releases/download/v${version}/orca-linux.AppImage";
-    hash = "sha256-DyjfaYs974d+aK3KKIamR39SMD3SEVBagIBdPgFaacQ=";
+    hash = "sha256-zwyhoPar+qiH+HOK2R5xdA5s+CrW0Arw8lMaajYJa+U=";
   };
 in
 appimageTools.wrapType2 {

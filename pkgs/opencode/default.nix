@@ -8,17 +8,17 @@ let
     ;
 
   pname = "opencode";
-  version = "1.18.32";
+  version = "1.19.6";
 
   sources = {
     x86_64-linux = {
       archive = "opencode-linux-x64-baseline.tar.gz";
-      hash = "sha256-djrzhu+IqMqxjfAPzwVWkOWlXjGnCIvqvgIwcUKmrc4=";
+      hash = "sha256-hEMROz89/r+LD6kcQ3flUZpiuSMXMtk0Sl3wAeSoUrM=";
     };
 
     aarch64-linux = {
       archive = "opencode-linux-arm64.tar.gz";
-      hash = "sha256-VoRht9TYwZhlyX6aEQLmEwScYDnQH+dyFU3oc8GGWEA=";
+      hash = "sha256-W2jB9MXnW0E05mTMjzbWNNZCCNT8/lvPO0i6tpnC26w=";
     };
   };
 

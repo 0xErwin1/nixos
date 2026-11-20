@@ -12,11 +12,11 @@
 # `npm install --package-lock-only --ignore-scripts` when bumping the version.
 buildNpmPackage {
   pname = "open-pencil-mcp";
-  version = "0.15.1";
+  version = "0.16.0";
 
   src = ./.;
 
-  npmDepsHash = "sha256-L9TO4SSgYO2/FEhWN5Za+k1K7hPPf2q4opxiOHhsf/U=";
+  npmDepsHash = "sha256-J9zBzqJssEJ4xSt1kwEPnt9MHwv7PSmWqaX5jc4cVY4=";
 
   dontNpmBuild = true;
   # Only core-js declares an install script, and it prints a banner.

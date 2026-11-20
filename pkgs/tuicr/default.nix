@@ -6,22 +6,22 @@ let
   sources = {
     x86_64-linux = {
       target = "x86_64-unknown-linux-gnu";
-      hash = "sha256-Is1mumqnuBbA48fyQWGRs5kCOFPdKvCO3zDNBAD63I4=";
+      hash = "sha256-FNKXelD5djdkQdD/jPDF0PgdbytvTxsQXd/1XFL/zdY=";
     };
 
     aarch64-linux = {
       target = "aarch64-unknown-linux-gnu";
-      hash = "sha256-dS2WtMhP0WRRSEsWWwuAtHqM98C1axh98WqX3nOn+Cs=";
+      hash = "sha256-k1ix/+vTEG/ecoyPSGKsNXRdHZu3p9sene0F3owrg5g=";
     };
 
     x86_64-darwin = {
       target = "x86_64-apple-darwin";
-      hash = "sha256-J/pq8Oq4mmo+p7VNY12o95aQDyMpxdsD4E7a03UATCs=";
+      hash = "sha256-2EYPY1ASzE6lJp2kmS/9YhHiwW8sE8twlPkh3vM7/sg=";
     };
 
     aarch64-darwin = {
       target = "aarch64-apple-darwin";
-      hash = "sha256-2jeY/+bjicHs4WuM6EL81g0Ns+gMgMMmuRJkQg1a9jQ=";
+      hash = "sha256-P0Z37e0hpHDDoU/uAcOm0EFGGUoF19NGpC/H5hJ0O4Q=";
     };
   };
 
@@ -31,7 +31,7 @@ let
 in
 stdenvNoCC.mkDerivation rec {
   pname = "tuicr";
-  version = "0.10.0";
+  version = "0.29.0";
 
   dontUnpack = true;
 

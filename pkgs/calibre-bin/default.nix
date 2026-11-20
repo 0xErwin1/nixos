@@ -10,17 +10,17 @@ let
     ;
 
   pname = "calibre-bin";
-  version = "9.16.0";
+  version = "9.18.0";
 
   sources = {
     x86_64-linux = {
       arch = "x86_64";
-      hash = "sha256-A81P2kPeI9ZUBaPJC5JLxKXIR1PjiFidTKND2bpWGh0=";
+      hash = "sha256-2mOBZvs90gS+d88PhxpA2ANTaz5ZSJacUjO45PHh2+Y=";
     };
 
     aarch64-linux = {
       arch = "arm64";
-      hash = "sha256-gr9d6BmmVfwMi3idOI/vU8RYP5wvm4OhTfQnJFGaGX0=";
+      hash = "sha256-fynxeG3PxbbzttKbJFmYpnAVARafvUyFPxfDXTpjXpE=";
     };
   };
 
