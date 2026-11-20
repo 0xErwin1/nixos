@@ -16,6 +16,7 @@
       hyprpaper
       hyprlock
       hyprshot
+      fileflux-nightly
       # FileChooser/OpenURI portal backend. Home Manager pins
       # NIX_XDG_DESKTOP_PORTAL_DIR to ~/.nix-profile, so backends installed only
       # via the system-level xdg.portal.extraPortals are invisible to

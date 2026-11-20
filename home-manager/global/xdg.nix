@@ -69,7 +69,7 @@
         "application/x-extension-ics" = thunderbirdCalendar;
         "x-scheme-handler/webcals" = thunderbirdCalendar;
 
-        "inode/directory" = [ "pcmanfm.desktop" ];
+        "inode/directory" = [ "fileflux-nightly.desktop" ];
       };
 
       associations = {

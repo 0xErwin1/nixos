@@ -188,6 +188,7 @@ in
         vz = "fd -H -L -t f -a -e pdf -e epub -e djvu -0 --search-path ~ 2>/dev/null | fzf --read0 --bind 'enter:become(nohup zathura {} > /dev/null 2>&1 &)' --info=inline";
         paru = "paru --skipreview --bottomup $1";
         ge = "gentle-shell";
+        fs = "fileflux-nightly";
 
         gs = "git status -sb";
         gps = "git push";

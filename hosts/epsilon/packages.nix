@@ -24,5 +24,7 @@
     seahorse
     gnome-keyring
     gcr_4
+    ffmpeg
+    ffmpegthumbnailer
   ];
 }

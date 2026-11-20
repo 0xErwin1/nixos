@@ -446,6 +446,7 @@ in
             };
 
             mixedCodex = {
+              workflow = "full-delegation";
               orchestrator = models.effort.medium sol;
               phases = {
                 jd-judge-a = models.effort.high sol;
@@ -463,7 +464,27 @@ in
               };
             };
 
+            mixedFable = {
+              workflow = "full-delegation";
+              orchestrator = models.effort.medium fable;
+              phases = {
+                jd-judge-a = models.effort.medium opus;
+                jd-judge-b = models.effort.high deepseekV4Flash;
+                jd-fix-agent = models.effort.high deepseekV4Flash;
+                gentle-ai-explore = models.effort.high deepseekV4Flash;
+                gentle-ai-worker = models.effort.high deepseekV4Flash;
+                gentle-ai-verify = models.effort.low fable;
+                review-readability = models.effort.medium opus;
+                review-refuter = models.effort.medium opus;
+                review-reliability = models.effort.medium opus;
+                review-resilience = models.effort.medium opus;
+                review-risk = models.effort.medium opus;
+                review-validator = models.effort.medium opus;
+              };
+            };
+
             mixedClaude = {
+              workflow = "full-delegation";
               orchestrator = models.effort.medium opus;
               phases = {
                 jd-judge-a = models.effort.medium opus;

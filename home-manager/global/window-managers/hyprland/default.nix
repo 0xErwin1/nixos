@@ -1,4 +1,17 @@
-{ config, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  # Hyprland matches the canonical /proc/<pid>/exe of a client against each
+  # rule with RE2::FullMatch, so a wrapped program needs its real binary.
+  # Exact store paths keep a same-named binary from another path out.
+  allowScreencopy = path: ''
+    hl.permission({ binary = [[${lib.escapeRegex path}]], type = "screencopy", mode = "allow" })
+  '';
+in
 {
   imports = [
     ../../theme
@@ -44,6 +57,12 @@
 
     # The generated hyprland.lua requires these in name order.
     extraLuaFiles = {
+      # Permission rules are only read when Hyprland starts.
+      "05-permissions" = lib.concatStrings [
+        (allowScreencopy "${pkgs.grim}/bin/grim")
+        (allowScreencopy "${pkgs.hyprlock}/bin/hyprlock")
+        (allowScreencopy "${config.wayland.windowManager.hyprland.finalPortalPackage}/libexec/.xdg-desktop-portal-hyprland-wrapped")
+      ];
       "10-settings" = ./lua/10-settings.lua;
       "20-binds" = ./lua/20-binds.lua;
       "30-rules" = ./lua/30-rules.lua;

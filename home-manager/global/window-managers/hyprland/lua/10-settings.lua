@@ -11,11 +11,6 @@ hl.env("GDK_SCALE", "1")
 hl.env("GDK_DPI_SCALE", "0.8")
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
 
--- Permission changes only apply after a Hyprland restart.
-hl.permission({ binary = "/usr/(bin|local/bin)/grim", type = "screencopy", mode = "allow" })
-hl.permission({ binary = "/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", type = "screencopy", mode = "allow" })
-hl.permission({ binary = "/usr/(bin|local/bin)/hyprpm", type = "plugin", mode = "allow" })
-
 hl.monitor({ output = "eDP-1", mode = "1920x1080@60", position = "0x0", scale = 1 })
 hl.monitor({ output = "DP-1", mode = "1920x1080@60", position = "0x1080", scale = 1 })
 

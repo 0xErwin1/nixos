@@ -58,6 +58,10 @@
       url = "github:0xErwin1/reqflux/nightly";
     };
 
+    fileflux = {
+      url = "github:0xErwin1/fileflux/nightly";
+    };
+
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 
     astal = {
@@ -120,6 +124,7 @@
           // {
             dbflux-nightly = inputs.dbflux.packages.${final.stdenv.hostPlatform.system}.dbflux-nightly;
             reqflux-nightly = inputs.reqflux.packages.${final.stdenv.hostPlatform.system}.reqflux-nightly;
+            fileflux-nightly = inputs.fileflux.packages.${final.stdenv.hostPlatform.system}.fileflux-nightly;
             brave-origin-nightly = final.callPackage "${self}/pkgs/brave-origin-nightly" { };
             calibre = final.callPackage "${self}/pkgs/calibre-bin" { };
             claude-code-latest = final.callPackage "${self}/pkgs/claude-code-latest" { };
