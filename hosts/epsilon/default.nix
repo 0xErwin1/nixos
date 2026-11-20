@@ -41,8 +41,6 @@
   sops.age.keyFile = "/home/iperez/.config/sops/age/keys.txt";
 
   networking = {
-    # Syncthing listens on every address but is only reachable over the mesh.
-    firewall.interfaces.tailscale0.allowedTCPPorts = [ 22000 ];
     hostName = "epsilon";
     networkmanager = {
       enable = true;

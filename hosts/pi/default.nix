@@ -26,9 +26,6 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  # The Pi exposes its services to the other mesh nodes, as it did over wg0.
-  networking.firewall.trustedInterfaces = [ "tailscale0" ];
-
   # Offer only this host as an exit node while retaining the VPS subnet routes.
   # tailscaled manages forwarding and SNAT with the existing iptables backend.
   services.tailscale = {

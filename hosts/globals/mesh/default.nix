@@ -30,6 +30,10 @@ in
     # by tailscaled; without resolved the client rewrites resolv.conf instead.
     services.resolved.enable = lib.mkIf cfg.enable true;
 
+    # Every mesh node is ours: any port a service opens is reachable from the
+    # other nodes without listing it, while staying closed on other interfaces.
+    networking.firewall.trustedInterfaces = lib.mkIf cfg.enable [ "tailscale0" ];
+
     # The two VPS advertise their service addresses as /32 routes; on Linux
     # they are only installed when the client accepts routes.
     services.tailscale = lib.mkIf cfg.enable {
