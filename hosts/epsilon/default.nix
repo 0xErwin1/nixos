@@ -166,7 +166,6 @@
     swaybg
     swayidle
     kanshi
-    mako
     fuzzel
   ];
 
