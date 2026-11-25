@@ -37,13 +37,28 @@ hl.bind(key(mod .. " + SHIFT", "S"), hl.dsp.window.move({ workspace = "special:m
 hl.bind(key(mod, "mouse_down"), hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(key(mod, "mouse_up"), hl.dsp.focus({ workspace = "e-1" }))
 
--- Focus and move with HJKL
-local directions = { H = "left", L = "right", K = "up", J = "down" }
+-- Focus with HJKL. Horizontal focus goes through the scrolling layout: the
+-- generic directional focus searches by on-screen geometry, so it can miss a
+-- full-width column that sits off-screen on the tape. The layout's own focus
+-- walks columns in order and scrolls the tape to the target.
+hl.bind(key(mod, "H"), hl.dsp.layout("focus l"))
+hl.bind(key(mod, "L"), hl.dsp.layout("focus r"))
+hl.bind(key(mod, "K"), hl.dsp.focus({ direction = "up" }))
+hl.bind(key(mod, "J"), hl.dsp.focus({ direction = "down" }))
 
-for k, direction in pairs(directions) do
-    hl.bind(key(mod, k), hl.dsp.focus({ direction = direction }))
-    hl.bind(key(mod .. " + SHIFT", k), hl.dsp.window.move({ direction = direction }))
-end
+-- Scrolling layout: moving a window sideways into a neighbor stacks both in
+-- one column. Swap whole columns instead so every window keeps its own.
+hl.bind(key(mod .. " + SHIFT", "H"), hl.dsp.layout("swapcol l"))
+hl.bind(key(mod .. " + SHIFT", "L"), hl.dsp.layout("swapcol r"))
+-- Explicit stacking: join the previous column, or split back out of a stack.
+hl.bind(key(mod .. " + SHIFT", "K"), hl.dsp.layout("consume"))
+hl.bind(key(mod .. " + SHIFT", "J"), hl.dsp.layout("promote"))
+
+-- Column widths: toggle the focused column between half and full width, or
+-- set every column on the workspace to side-by-side halves / full width.
+hl.bind(key(mod, "R"), hl.dsp.layout("colresize +conf"))
+hl.bind(key(mod .. " + SHIFT", "R"), hl.dsp.layout("colresize all 0.5"))
+hl.bind(key(mod .. " + CTRL", "R"), hl.dsp.layout("colresize all 1.0"))
 
 hl.bind(key("ALT + SHIFT", "H"), hl.dsp.window.resize({ x = -20, y = 0, relative = true }))
 hl.bind(key("ALT + SHIFT", "L"), hl.dsp.window.resize({ x = 20, y = 0, relative = true }))

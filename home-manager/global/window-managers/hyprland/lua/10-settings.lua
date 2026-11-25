@@ -49,13 +49,12 @@ hl.config({
         allow_tearing = true,
     },
 
-    -- A column is one window and measures the full viewport, so nothing ever
-    -- opens reduced. `explicit_column_widths` is the set `layoutmsg colresize
-    -- +conf/-conf` cycles through, and it has to be pinned to 1.0 or a resize
-    -- bind reintroduces narrow columns.
+    -- A column is one window and opens at the full viewport width. The colresize
+    -- binds in 20-binds.lua cycle `explicit_column_widths`, so a column can be
+    -- halved to sit next to its neighbor and restored to full width.
     scrolling = {
         column_width = 1.0,
-        explicit_column_widths = "1.0",
+        explicit_column_widths = "0.5, 1.0",
     },
 
     animations = {
