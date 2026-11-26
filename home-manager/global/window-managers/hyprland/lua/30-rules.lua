@@ -11,7 +11,6 @@ local classFloat = {
     "Dialog",
     "pop-up",
     "Thunar",
-    "pcmanfm",
     "Piper",
     "Blueman-manager",
     "blueman-manager",

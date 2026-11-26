@@ -63,6 +63,8 @@ in
         (allowScreencopy "${pkgs.hyprlock}/bin/hyprlock")
         (allowScreencopy "${config.wayland.windowManager.hyprland.finalPortalPackage}/libexec/.xdg-desktop-portal-hyprland-wrapped")
       ];
+      # Registers the custom layout that 10-settings selects.
+      "08-layout" = ./lua/08-layout.lua;
       "10-settings" = ./lua/10-settings.lua;
       "20-binds" = ./lua/20-binds.lua;
       "30-rules" = ./lua/30-rules.lua;

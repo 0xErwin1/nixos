@@ -41,20 +41,10 @@ hl.config({
         gaps_out = 5,
         border_size = 1,
         resize_on_border = true,
-        -- Scrolling: windows sit on an infinitely growing horizontal tape instead
-        -- of partitioning the workspace, which is what made a second window split
-        -- the focused one. Paired with a full-width column below, every window
-        -- keeps the whole viewport and moving focus scrolls the tape.
-        layout = "scrolling",
+        -- Custom layout from 08-layout.lua: the focused window fills the screen,
+        -- or two windows share it as half-width columns.
+        layout = "lua:monocols",
         allow_tearing = true,
-    },
-
-    -- A column is one window and opens at the full viewport width. The colresize
-    -- binds in 20-binds.lua cycle `explicit_column_widths`, so a column can be
-    -- halved to sit next to its neighbor and restored to full width.
-    scrolling = {
-        column_width = 1.0,
-        explicit_column_widths = "0.5, 1.0",
     },
 
     animations = {

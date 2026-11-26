@@ -1,7 +1,7 @@
 local mod = "SUPER"
 
 local terminal = "kitty"
-local fileManager = "pcmanfm"
+local fileManager = "fileflux-nightly"
 local browser = "brave-origin-nightly"
 local workBrowser = "firefox"
 local screenshot = [[hyprshot -m region --raw | satty --filename - --output-filename $HOME/Pictures/Screenshots/screenshot-$(date +'%Y-%m-%d_%H-%M-%S').png --early-exit --actions-on-enter save-to-clipboard --save-after-copy --copy-command wl-copy]]
@@ -19,7 +19,7 @@ hl.bind(key(mod .. " + SHIFT", "Q"), hl.dsp.exit())
 hl.bind(key(mod, "W"), hl.dsp.window.close())
 hl.bind(key(mod, "V"), hl.dsp.window.float({ action = "toggle" }))
 hl.bind(key(mod, "F"), hl.dsp.window.float({ action = "toggle" }))
--- Pseudo-tiling is a dwindle concept and does nothing under the scrolling layout.
+-- Pseudo-tiling is a dwindle concept and does nothing under the monocols layout.
 hl.bind(key(mod, "Space"), hl.dsp.window.fullscreen({ mode = "maximized" }))
 
 -- Workspaces 1-10 on the focused monitor; key 0 maps to workspace 10.
@@ -37,28 +37,20 @@ hl.bind(key(mod .. " + SHIFT", "S"), hl.dsp.window.move({ workspace = "special:m
 hl.bind(key(mod, "mouse_down"), hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(key(mod, "mouse_up"), hl.dsp.focus({ workspace = "e-1" }))
 
--- Focus with HJKL. Horizontal focus goes through the scrolling layout: the
--- generic directional focus searches by on-screen geometry, so it can miss a
--- full-width column that sits off-screen on the tape. The layout's own focus
--- walks columns in order and scrolls the tape to the target.
+-- Horizontal focus and moves go through the monocols layout (08-layout.lua):
+-- hidden windows are parked off screen, where geometric focus cannot find
+-- them. Focus stops at the ends in full screen and wraps in columns; moving
+-- a window splits into columns or returns it to full screen.
 hl.bind(key(mod, "H"), hl.dsp.layout("focus l"))
 hl.bind(key(mod, "L"), hl.dsp.layout("focus r"))
+hl.bind(key(mod .. " + SHIFT", "H"), hl.dsp.layout("move l"))
+hl.bind(key(mod .. " + SHIFT", "L"), hl.dsp.layout("move r"))
+-- Vertical focus crosses to the monitor above or below.
 hl.bind(key(mod, "K"), hl.dsp.focus({ direction = "up" }))
 hl.bind(key(mod, "J"), hl.dsp.focus({ direction = "down" }))
 
--- Scrolling layout: moving a window sideways into a neighbor stacks both in
--- one column. Swap whole columns instead so every window keeps its own.
-hl.bind(key(mod .. " + SHIFT", "H"), hl.dsp.layout("swapcol l"))
-hl.bind(key(mod .. " + SHIFT", "L"), hl.dsp.layout("swapcol r"))
--- Explicit stacking: join the previous column, or split back out of a stack.
-hl.bind(key(mod .. " + SHIFT", "K"), hl.dsp.layout("consume"))
-hl.bind(key(mod .. " + SHIFT", "J"), hl.dsp.layout("promote"))
-
--- Column widths: toggle the focused column between half and full width, or
--- set every column on the workspace to side-by-side halves / full width.
-hl.bind(key(mod, "R"), hl.dsp.layout("colresize +conf"))
-hl.bind(key(mod .. " + SHIFT", "R"), hl.dsp.layout("colresize all 0.5"))
-hl.bind(key(mod .. " + CTRL", "R"), hl.dsp.layout("colresize all 1.0"))
+-- Switch the workspace between one full-screen window and two columns.
+hl.bind(key(mod, "R"), hl.dsp.layout("toggle"))
 
 hl.bind(key("ALT + SHIFT", "H"), hl.dsp.window.resize({ x = -20, y = 0, relative = true }))
 hl.bind(key("ALT + SHIFT", "L"), hl.dsp.window.resize({ x = 20, y = 0, relative = true }))

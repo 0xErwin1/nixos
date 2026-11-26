@@ -227,6 +227,10 @@ in
     # the installed build saying the same thing.
     install.channel = "beta";
 
+    desktop = {
+      enable = true;
+    };
+
     providers = {
       opencode = {
         enable = true;
@@ -364,9 +368,10 @@ in
             glm53Flash = providers.onNan "glm5.3-flash";
             glm53 = providers.onNan "glm5.3";
             deepseekV4Flash = providers.onNan "deepseek-v4-flash";
+            deepseekV4Pro = providers.onNan "deepseek-v4-pro";
             qwen38Flash = providers.onNan "qwen3.8-flash";
             kimi31pro = providers.onNan "kimi-k3.1-pro";
-            
+
             # Claude
             fable = providers.onClaude "claude-fable-5-2";
             opus = providers.onClaude "claude-opus-5-5";

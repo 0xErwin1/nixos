@@ -62,6 +62,10 @@
       url = "github:0xErwin1/fileflux/nightly";
     };
 
+    metrolist = {
+      url = "github:MetrolistGroup/Metrolist";
+    };
+
     nix-flatpak.url = "github:gmodena/nix-flatpak";
 
     astal = {
@@ -125,6 +129,7 @@
             dbflux-nightly = inputs.dbflux.packages.${final.stdenv.hostPlatform.system}.dbflux-nightly;
             reqflux-nightly = inputs.reqflux.packages.${final.stdenv.hostPlatform.system}.reqflux-nightly;
             fileflux-nightly = inputs.fileflux.packages.${final.stdenv.hostPlatform.system}.fileflux-nightly;
+            metrolist = inputs.metrolist.packages.${final.stdenv.hostPlatform.system}.metrolist;
             brave-origin-nightly = final.callPackage "${self}/pkgs/brave-origin-nightly" { };
             calibre = final.callPackage "${self}/pkgs/calibre-bin" { };
             claude-code-latest = final.callPackage "${self}/pkgs/claude-code-latest" { };
