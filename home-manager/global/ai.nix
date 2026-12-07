@@ -229,6 +229,42 @@ in
 
     desktop = {
       enable = true;
+
+      # The desktop's SET UP panel downloads these on demand; declaring them
+      # keeps a switch from depending on a network fetch at first launch.
+      setup.diagramRenderer.enable = true;
+
+      # Vim-shaped keys, and the one default that had to go: `ctrl-w` closes a
+      # pane globally, but every shell and vim reads it as "delete the previous
+      # word", so it is unbound here and closing moved to `ctrl-shift-x`.
+      keymap = {
+        bindings = [
+          {
+            keys = "ctrl-w";
+            action = null;
+          }
+          {
+            keys = "ctrl-shift-x";
+            action = "ClosePane";
+          }
+          {
+            keys = "ctrl-shift-h";
+            action = "FocusPrevPane";
+          }
+          {
+            keys = "ctrl-shift-l";
+            action = "FocusNextPane";
+          }
+          {
+            keys = "ctrl-shift-j";
+            action = "NextTab";
+          }
+          {
+            keys = "ctrl-shift-k";
+            action = "PrevTab";
+          }
+        ];
+      };
     };
 
     providers = {
@@ -322,6 +358,9 @@ in
         packages = {
           "pi-claude-bridge" = "npm:pi-claude-bridge";
           "par-persona" = "${parPersonaPiPackage}";
+          # The desktop's Docs screen offers this one from its SET UP panel; the
+          # same source declared here installs it on switch instead.
+          "gentle-architecture-docs" = "git:github.com/ismaelosuna7824/gentle-architecture-docs";
         };
         provisionPackages = true;
 

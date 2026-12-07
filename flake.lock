@@ -613,11 +613,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796667425,
-        "narHash": "sha256-/9TC0w0qHuwD0s5sLLpQ4hd35DPd4mWCprLeSHnZ/F0=",
+        "lastModified": 1796677874,
+        "narHash": "sha256-d4WEJz14WH/ev38wdR/F+ZYVleMWeYj/JE+XAB/jgo4=",
         "owner": "0xErwin1",
         "repo": "gentle-ai-nix",
-        "rev": "6ee41edae9acb9587daf95b10eaec8a881515eaf",
+        "rev": "decb3c2ca2fb7a6176191fd91b0e49a82263ba35",
         "type": "github"
       },
       "original": {
